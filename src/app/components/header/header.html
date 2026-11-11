@@ -1,15 +1,38 @@
 <header>
     <div class="wrapper">
-        <div class="logo">
-            <img src="assets/images/qualis-help-logo.svg" alt="Datalyzer Qualis Help" />
-        </div>
-    
-        <!-- <div class="user">
-            <span class="dl-user"></span>
-            <div>
-                <span>Welcome</span>
-                <strong>Jayanth Purushottam</strong>
+        <div class="header-left">
+            <div class="logo">
+                <img src="assets/images/qualis-help-logo.svg" alt="Datalyzer Qualis Help" />
             </div>
-        </div> -->
+
+            <div class="help-products-block" #helpBlock>
+                <div class="help-button" (click)="toggleHelpDropdown()">
+                    <span>Help</span>
+                    <span class="dl-arrow-down"></span>
+                </div>
+                
+                @if(showHelpDropdown()) {
+                    <div class="help-dropdown">
+                        @for (product of globalService.products; track product) {
+                            <label>
+                                <input type="radio" name="product" [value]="product" [checked]="globalService.selectedProduct() === product" (change)="onProductSwitch(product)" />
+                                <span>
+                                    <span class="dl-check"></span>
+                                    <span>{{ product }}</span>
+                                </span>
+                            </label>
+                        }
+                    </div>
+                }
+            </div>
+
+        </div>
+        
+        <div class="header-right">
+            <div class="user">
+                <span class="user-letter">D</span>
+                <span class="dl-arrow-down"></span>
+            </div>
+        </div>
     </div>
 </header>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, untracked } from '@angular/core';
 import { Products } from '../../utils/products.enum';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,6 +6,7 @@ import { Router, RouterModule } from '@angular/router';
 import { LandingService } from '../../services/landing.service';
 import { marked } from 'marked';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { GlobalService } from '../../services/global.service';
 
 @Component({
   selector: 'app-landing',
@@ -18,8 +19,10 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
   styleUrl: './landing.scss'
 })
 export class Landing {
-  products = Object.values(Products);           // ['SPC', 'FMEA']
-  selectedProduct: Products = this.products[0];
+  get selectedProduct(): Products {
+    return this.globalService.selectedProduct();
+  }
+
   search: string = '';
   firstThreeDocs: any;
   loading = false;
@@ -29,14 +32,30 @@ export class Landing {
   allDocs: any[] = [];
   searchResults: any[] = [];
 
+  selectedProductVersionList: any[] = [
+    {id: 1, version: '1.1.101.0'},
+    {id: 2, version: '1.1.102.0'},
+    {id: 3, version: '1.1.103.0'},
+    {id: 4, version: '1.1.104.0'},
+    {id: 5, version: '1.1.105.0'},
+    {id: 6, version: '1.1.106.0'},
+  ];
+
   constructor(
     private landingService: LandingService,
     private router: Router,
-    private sanitizer: DomSanitizer
-  ) {}
+    private sanitizer: DomSanitizer,
+    private globalService: GlobalService
+  ) {
+    effect(() => {
+      const product = this.globalService.selectedProduct(); // watch this signal
 
-  ngOnInit() {
-    this.loadAllDocs();
+      untracked(() => {
+        this.search = '';
+        this.searchResults = [];
+        this.loadAllDocs();
+      });
+    });
   }
 
   get productSlug(): string {
@@ -44,7 +63,7 @@ export class Landing {
   }
 
   onProductSwitch(product: Products) {
-    this.selectedProduct = product;
+    this.globalService.setProduct(product);
     this.search = '';
     this.searchResults = [];
     this.loadAllDocs();
@@ -59,7 +78,7 @@ export class Landing {
         const treeData = response?.data ?? [];
         
         // Keep only items where showTree === true
-        const filteredTreeData = response.data[0].children.filter((item: any) => item.showTree);
+        const filteredTreeData = (treeData[0]?.children ?? []).filter((item: any) => item.showTree);
 
         // Flatten all document nodes into a list
         this.allDocs = this.flattenDocs(filteredTreeData);

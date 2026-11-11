@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://helpbackend.qualis40.io/api',
+  apiUrl: 'http://localhost:1337/api',
   // RAG chatbot backend (FastAPI)
   chatApiUrl: ''
 };

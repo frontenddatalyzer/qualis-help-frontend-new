@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'dl-icons';
-  src:  url('../fonts/dl-icons.eot?nwg80c');
-  src:  url('../fonts/dl-icons.eot?nwg80c#iefix') format('embedded-opentype'),
-    url('../fonts/dl-icons.ttf?nwg80c') format('truetype'),
-    url('../fonts/dl-icons.woff?nwg80c') format('woff'),
-    url('../fonts/dl-icons.svg?nwg80c#dl-icons') format('svg');
+  src:  url('../fonts/dl-icons.eot?is14yy');
+  src:  url('../fonts/dl-icons.eot?is14yy#iefix') format('embedded-opentype'),
+    url('../fonts/dl-icons.ttf?is14yy') format('truetype'),
+    url('../fonts/dl-icons.woff?is14yy') format('woff'),
+    url('../fonts/dl-icons.svg?is14yy#dl-icons') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -25,6 +25,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.dl-question:before {
+  content: "\e90f";
+}
+.dl-arrow-down:before {
+  content: "\e910";
+}
+.dl-notification:before {
+  content: "\e911";
+}
 .dl-check:before {
   content: "\e900";
 }
