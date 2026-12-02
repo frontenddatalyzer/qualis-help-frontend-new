@@ -1,4 +1,4 @@
-$brand: #ff7200;
+$brand: #ff1654;
 $danger: #dc2626;
 $text-dark: #1a1a1a;
 $text-muted: #7b7b7b;
@@ -33,7 +33,7 @@ $dock-width: 640px;
     flex-direction: column;
     // The gradient is translucent, so it gets a solid white base: the sidebar then looks the same
     // docked (over the white panel) and as a drawer (over the dimmed chat)
-    background: linear-gradient(180deg, #ff72001f, #ff720000), #ffffff;
+    background: linear-gradient(180deg, #ff16541f, #ff165400), #ffffff;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.14);
     animation: slide 0.18s ease-out;
 }

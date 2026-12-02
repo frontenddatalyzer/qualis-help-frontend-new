@@ -15,12 +15,16 @@ export class LandingService {
     [Products.spc]: `${environment.apiUrl}/spc-nodes`,
     [Products.fmea]: `${environment.apiUrl}/fmea-nodes`,
     [Products.msa]: `${environment.apiUrl}/msa-nodes`,
+    [Products.apqp]: `${environment.apiUrl}/apqp-nodes`,
+    [Products.analytics]: `${environment.apiUrl}/analytics-nodes`,
   };
 
   private slugs: Record<Products, string> = {
     [Products.spc]: 'spc',
     [Products.fmea]: 'fmea',
     [Products.msa]: 'msa',
+    [Products.apqp]: 'apqp',
+    [Products.analytics]: 'analytics',
   };
 
   constructor(

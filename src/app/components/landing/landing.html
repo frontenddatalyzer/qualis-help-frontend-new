@@ -1,6 +1,6 @@
 <div class="wrapper">
     <div class="top-bar">
-        <h2>{{selectedProduct}} Documents</h2>
+        <h2>{{selectedProduct}}</h2>
 
         <form>
             <div class="field-holder">
@@ -17,6 +17,7 @@
 
     <div class="main-content">
         <div class="main-content-left">
+            <div class="sub-header">Document</div>
             <div class="search-holder">
                 <form (submit)="onSearch(); $event.preventDefault()">
                     <div class="input-group">
@@ -45,15 +46,32 @@
                 }
             </div>
         
-            <div class="action-holder">
+            <!-- <div class="action-holder">
                 <button type="button" class="btn" (click)="gotoHelp()">
                     <span class="dl-document"></span>
                     <span>Qualis 4.0 {{ selectedProduct }} Table of Contents</span>
                 </button>
-            </div>
+            </div> -->
         
             <div class="card-section">
-                <h4>Top {{ selectedProduct }} Help Documents</h4>
+                <!-- <h4>Top {{ selectedProduct }} Help Documents</h4> -->
+                 <!-- <div class="card-holder">
+                    @for (folder of folders; track folder.id) {
+                        <div class="card folder-card">
+                            <a [routerLink]="['/products', productSlug, folder.firstDocId]">
+                                <div class="folder-head">
+                                    <h4>{{ folder.text }}</h4>
+                                    <span class="folder-version">v{{ folder.version }}</span>
+                                </div>
+                                <p class="folder-desc">{{ folder.description || 'No description' }}</p>
+                            </a>
+                        </div>
+                    } @empty {
+                        @if (!loading) {
+                            <p>No documents available for {{ selectedProduct }} yet.</p>
+                        }
+                    }
+                </div> -->
                 <div class="card-holder">
                     @for (doc of firstThreeDocs; track doc.id) {
                         <div class="card">
@@ -74,9 +92,9 @@
             </div>
         </div>
 
-        <div class="main-content-right">
+        <!-- <div class="main-content-right">
             <form>
-                <label class="form-label">Video Library</label>
+                <div class="sub-header">Video Library</div>
                 <div class="field-holder">
                     <div class="input-group">
                         <input type="text" class="form-control" name="search"
@@ -89,6 +107,78 @@
                     </div>
                 </div>
             </form>
+        </div> -->
+        <div class="main-content-right">
+            <form>
+                <div class="sub-header">Video Library</div>
+                <div class="field-holder">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="search"
+                            [(ngModel)]="search"
+                            [placeholder]="'Search In ' + selectedProduct + ' Video'"
+                            (input)="onSearch()" />
+                        <button type="submit" class="btn icon primary">
+                            <span class="dl-search"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="video-grid">
+                <div class="video-card" *ngFor="let video of filteredVideos" (click)="openVideo(video)">
+                    <div class="video-thumb">
+                        <img [src]="'https://img.youtube.com/vi/' + video.youtubeId + '/hqdefault.jpg'"
+                            [alt]="video.title" />
+                       
+                        <span class="play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                                <path d="M8 5v14l11-7z" fill="currentColor" />
+                            </svg>
+                        </span>
+                      
+                        <span class="badge badge-onboard" *ngIf="video.onboard">Onboard</span>
+                        <span class="badge badge-watched" *ngIf="video.watched">Watched</span>
+
+                      
+                        <span class="video-duration">{{ video.duration }} mins</span>
+                    </div>
+
+                    <div class="video-info">
+                        <h4 class="video-title">{{ video.title }}</h4>
+                        <p class="video-desc">{{ video.description }}</p>
+                        <span class="video-version">Version {{ video.version }}</span>
+                    </div>
+                </div>
+
+                <div class="no-results" *ngIf="filteredVideos.length === 0">No videos found</div>
+            </div>
+            </form>
+
+           
+            
         </div>
     </div>
 </div>
+@if (selectedVideo) {
+    <div class="video-modal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <h4>{{ selectedVideo.title }}</h4>
+                <button type="button" class="video-modal-close" (click)="closeVideo()" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="video-modal-player">
+                <iframe
+                    [src]="videoUrl"
+                    title="{{ selectedVideo.title }}"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-modal-info">
+                <span>Version {{ selectedVideo.version }}</span>
+                <span>{{ selectedVideo.duration }} mins</span>
+            </div>
+        </div>
+    </div>
+}

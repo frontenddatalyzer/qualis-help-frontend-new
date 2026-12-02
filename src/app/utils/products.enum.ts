@@ -1,8 +1,9 @@
 export enum Products {
     spc = 'SPC',
     fmea = 'FMEA',
-    msa = 'MSA'
+    msa = 'MSA',
     // oee = 'OEE',
     // wizard = 'Wizard',
-    // apqp = 'APQP'
+    apqp = 'APQP',
+    analytics = 'ANALYTICS',
 }

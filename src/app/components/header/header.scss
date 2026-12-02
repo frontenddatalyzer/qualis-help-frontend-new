@@ -6,7 +6,7 @@ header {
     left: 0px;
     z-index: 1000;
     width: 100%;
-    height: 85px;
+    // height: 85px;
 
     .wrapper {
         display: flex;
@@ -18,10 +18,12 @@ header {
     .header-left {
         display: inline-flex;
         align-items: end;
-        gap: 50px;
+        gap: 25px;
     }
 
     .logo {
+        padding-right: 25px;
+        border-right: 1px dashed #4c549b;
         img {
             width: 240px;
         }
@@ -31,12 +33,16 @@ header {
         position: relative;
 
         .help-button {
-            background-color: #4c549b;
+            // background-color: #4c549b;
             padding: 10px 15px;
-            border-radius: 6px;
+            /* border-radius: 6px; */
             cursor: pointer;
-            color: #ffffff;
-    
+            color: #4c549b;
+            font-weight: 600;
+            font-size: 18px;
+            border-bottom: 3px solid #fa1a56;
+            margin-bottom: -10px;
+            
             .dl-arrow-down {
                 display: inline-block;
                 margin-left: 5px;
@@ -73,7 +79,7 @@ header {
                     cursor: pointer;
                     position: relative;
                     z-index: 1;
-                    opacity: 0.5;
+                    opacity: 0.7;
 
                     &:hover {
                         background-color: #c8c7eb;
