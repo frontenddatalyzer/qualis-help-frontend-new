@@ -5,10 +5,13 @@
         <form>
             <div class="field-holder">
                 <label>Version</label>
-    
-                <select name="selectedProductVersionList" class="form-control">
-                    @for (version of selectedProductVersionList; track $index) {
-                        <option>{{version.version}}</option>
+                <select name="version" 
+                    class="form-control"
+                    [ngModel]="selectedVersion"
+                    (ngModelChange)="onVersionChange($event)"
+                >
+                    @for (v of versions; track v.version) {
+                        <option [value]="v.version">{{ v.version }}</option>
                     }
                 </select>
             </div>
@@ -73,19 +76,29 @@
                     }
                 </div> -->
                 <div class="card-holder">
-                    @for (doc of firstThreeDocs; track doc.id) {
-                        <div class="card">
-                            <a [routerLink]="['/products', productSlug, doc.id]">
-                                @if (doc?.text) {
-                                    <p>{{ doc.text }}</p>
-                                } @else {
-                                    <p>No description</p>
-                                }
-                            </a>
+                    @for (folder of folders; track folder.id) {
+                        <div class="card folder-card">
+                            @if (folder.firstDocId) {
+                                <a [routerLink]="['/products', productSlug, folder.firstDocId]">
+                                    <div class="folder-head">
+                                        <h4>{{ folder.text }}</h4>
+                                        <span class="folder-version">v{{ selectedVersion }}</span>
+                                    </div>
+                                    @if (folder.description || folderDescriptions[folder.key]) {
+                                        <p class="folder-desc">{{ folder.description || folderDescriptions[folder.key] }}</p>
+                                    }
+                                    <span class="folder-count">{{ folder.docCount }} document(s)</span>
+                                </a>
+                            } @else {
+                                <div class="folder-head">
+                                    <h4>{{ folder.text }}</h4>
+                                </div>
+                                <p class="folder-desc">No documents yet</p>
+                            }
                         </div>
                     } @empty {
                         @if (!loading) {
-                            <p>No documents available for {{ selectedProduct }} yet.</p>
+                            <p>No documents available for {{ selectedProduct }} {{ selectedVersion }} yet.</p>
                         }
                     }
                 </div>
@@ -113,43 +126,48 @@
                 <div class="sub-header">Video Library</div>
                 <div class="field-holder">
                     <div class="input-group">
-                        <input type="text" class="form-control" name="search"
-                            [(ngModel)]="search"
-                            [placeholder]="'Search In ' + selectedProduct + ' Video'"
-                            (input)="onSearch()" />
+                        <input type="text" 
+                            class="form-control" 
+                            name="videoSearch"
+                            [(ngModel)]="videoSearch"
+                            [placeholder]="'Search In ' + selectedProduct + ' Video'" 
+                        />
                         <button type="submit" class="btn icon primary">
                             <span class="dl-search"></span>
                         </button>
                     </div>
                 </div>
                 <div class="video-grid">
-                <div class="video-card" *ngFor="let video of filteredVideos" (click)="openVideo(video)">
-                    <div class="video-thumb">
-                        <img [src]="'https://img.youtube.com/vi/' + video.youtubeId + '/hqdefault.jpg'"
-                            [alt]="video.title" />
-                       
-                        <span class="play-icon">
-                            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                                <path d="M8 5v14l11-7z" fill="currentColor" />
-                            </svg>
-                        </span>
-                      
-                        <span class="badge badge-onboard" *ngIf="video.onboard">Onboard</span>
-                        <span class="badge badge-watched" *ngIf="video.watched">Watched</span>
+                    @if (videosLoading) {
+                        <div class="no-results">Loading videos...</div>
+                    }
 
-                      
-                        <span class="video-duration">{{ video.duration }} mins</span>
-                    </div>
+                    @for (video of filteredVideos; track video.youtubeId) {
+                        <div class="video-card" (click)="openVideo(video)">
+                            <div class="video-thumb">
+                                <img [src]="'https://img.youtube.com/vi/' + video.youtubeId + '/hqdefault.jpg'"
+                                    [alt]="video.title" />
+                                <span class="play-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                                        <path d="M8 5v14l11-7z" fill="currentColor" />
+                                    </svg>
+                                </span>
+                                @if (video.duration) {
+                                    <span class="video-duration">{{ video.duration }} mins</span>
+                                }
+                            </div>
 
-                    <div class="video-info">
-                        <h4 class="video-title">{{ video.title }}</h4>
-                        <p class="video-desc">{{ video.description }}</p>
-                        <span class="video-version">Version {{ video.version }}</span>
-                    </div>
+                            <div class="video-info">
+                                <h4 class="video-title">{{ video.title }}</h4>
+                                <p class="video-desc">{{ video.description }}</p>
+                            </div>
+                        </div>
+                    } @empty {
+                        @if (!videosLoading) {
+                            <div class="no-results">No videos found</div>
+                        }
+                    }
                 </div>
-
-                <div class="no-results" *ngIf="filteredVideos.length === 0">No videos found</div>
-            </div>
             </form>
 
            
@@ -176,7 +194,6 @@
             </div>
 
             <div class="video-modal-info">
-                <span>Version {{ selectedVideo.version }}</span>
                 <span>{{ selectedVideo.duration }} mins</span>
             </div>
         </div>

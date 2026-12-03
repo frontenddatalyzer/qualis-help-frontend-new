@@ -3,7 +3,6 @@ export enum Products {
     fmea = 'FMEA',
     msa = 'MSA',
     // oee = 'OEE',
-    // wizard = 'Wizard',
     apqp = 'APQP',
     analytics = 'ANALYTICS',
 }
